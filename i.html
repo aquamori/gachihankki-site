@@ -1,0 +1,27 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>같이한끼에 초대받았어요</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="같이한끼">
+<meta property="og:title" content="같이한끼에 초대받았어요 🍚">
+<meta property="og:description" content="친구·가족과 같이 식단과 운동을 기록하고 서로 응원해요. 사진 한 장이면 칼로리 계산 끝!">
+<meta property="og:image" content="https://gachihankki.com/og.png">
+<meta property="og:image:width" content="800"><meta property="og:image:height" content="400">
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;margin:0;background:#f4f8f5;color:#16231b}
+.w{max-width:420px;margin:0 auto;padding:40px 22px;text-align:center}.lg{width:76px;height:76px;border-radius:22px;background:#1f9d55;display:grid;place-items:center;margin:0 auto 16px;font-size:36px}
+h1{font-size:24px;margin:0 0 8px}p{color:#5d6b63;line-height:1.6;margin:0 0 20px}.code{font-size:34px;font-weight:800;letter-spacing:8px;background:#fff;border-radius:16px;padding:18px;margin:0 0 18px;border:1px solid #dfe5e1}
+a.b,button.b{display:block;width:100%;box-sizing:border-box;height:54px;line-height:54px;border-radius:14px;border:0;font-size:17px;font-weight:700;text-decoration:none;margin:0 0 10px;cursor:pointer}
+.p{background:#1f9d55;color:#fff}.g{background:#fff;color:#16231b;border:1px solid #dfe5e1!important}.s{font-size:13px;color:#7a867f}</style></head><body><div class="w">
+<div class="lg">🍚</div><h1>같이한끼에 초대받았어요</h1><p>앱에서 아래 초대코드로 참여하면<br>친구와 같이 기록하고 응원할 수 있어요.</p>
+<div class="code" id="c">------</div>
+<a class="b p" id="open" href="#">앱에서 바로 참여하기</a>
+<button class="b g" id="copy">초대코드 복사</button>
+<a class="b g" id="store" href="#">앱 설치하기</a>
+<p class="s">앱을 설치한 뒤 그룹 &gt; 코드 입력에 초대코드를 넣어주세요.</p></div>
+<script>
+var c=(new URLSearchParams(location.search).get('c')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
+document.getElementById('c').textContent=c||'코드 없음';
+document.getElementById('open').href='kr.aquamori.gachihankki://join?c='+c;
+var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+document.getElementById('store').href=ios?'https://apps.apple.com/kr/search?term=%EA%B0%99%EC%9D%B4%ED%95%9C%EB%81%BC':'https://play.google.com/store/apps/details?id=kr.aquamori.gachihankki';
+document.getElementById('copy').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(c).then(function(){document.getElementById('copy').textContent='복사했어요!'})};
+</script></body></html>

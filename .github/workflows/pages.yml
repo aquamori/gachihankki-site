@@ -20,7 +20,7 @@ jobs:
       - name: 사이트 파일 준비
         run: |
           mkdir -p _site
-          cp *.html *.png CNAME _site/
+          cp *.html *.png *.apk CNAME _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }

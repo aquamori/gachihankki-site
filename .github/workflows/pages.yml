@@ -18,9 +18,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: 사이트 파일 준비
+        env:
+          NAVER_MAP_CLIENT_ID: ${{ secrets.NAVER_MAP_CLIENT_ID }}
+          KAKAO_JS_KEY: ${{ secrets.KAKAO_JS_KEY }}
         run: |
           mkdir -p _site
           cp *.html *.png *.apk CNAME _site/
+          # 지도·주변 찾기 틀에 키를 넣어요(키가 없으면 두 틀은 꺼진 채로 있어요)
+          sed -i "s/__NAVER_MAP_CLIENT_ID__/${NAVER_MAP_CLIENT_ID}/" _site/map.html
+          sed -i "s/__KAKAO_JS_KEY__/${KAKAO_JS_KEY}/" _site/near.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }

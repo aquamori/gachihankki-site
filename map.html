@@ -1,0 +1,18 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>땀방울숲 지도</title>
+<style>html,body,#m{margin:0;height:100%;background:#dff0dc}</style><div id="m"></div>
+<script>
+// 땀방울숲 앱 안에서만 쓰는 네이버 지도 틀. 앱이 보낸 길(좌표)을 이 화면에서만 그리고, 어디에도 저장하거나 보내지 않아요.
+(function(){const KEY='__NAVER_MAP_CLIENT_ID__',say=(t,x)=>parent!==window&&parent.postMessage(Object.assign({src:'ddmap',t:t},x||{}),'*');
+ const ok=o=>['https://localhost','capacitor://localhost','https://gachihankki.com','https://www.gachihankki.com'].includes(o)||/^http:\/\/localhost(:\d+)?$/.test(o);
+ const anc=location.ancestorOrigins;if(parent===window||(anc&&anc.length&&!ok(anc[0])))return;
+ let map,L=[],pend=null;window.navermap_authFailure=()=>say('fail',{why:'auth'});
+ function show(d){if(!map){pend=d;return}const N=naver.maps,segs=(d.segs||[]).filter(s=>s&&s.length>1);L.forEach(o=>o.setMap(null));L=[];if(!segs.length)return;
+  const b=new N.LatLngBounds(),P=p=>new N.LatLng(p[0],p[1]);
+  for(const s of segs){const path=s.map(P);path.forEach(p=>b.extend(p));for(const [c,w] of [['#ffffff',9],['#17a06a',5]])L.push(new N.Polyline({map,path,strokeColor:c,strokeWeight:w,strokeLineCap:'round',strokeLineJoin:'round'}))}
+  const dot=(p,c)=>L.push(new N.Marker({map,position:P(p),icon:{content:'<i style="display:block;width:12px;height:12px;border-radius:50%;background:'+c+';border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></i>',anchor:new N.Point(9,9)}}));
+  const last=segs[segs.length-1];dot(segs[0][0],'#17634a');dot(last[last.length-1],d.live?'#2f8cff':'#ff5b3a');map.fitBounds(b,{top:30,right:30,bottom:30,left:30});say('shown')}
+ addEventListener('message',e=>{const d=e.data;if(e.source!==parent||!ok(e.origin)||!d||d.src!=='ddapp')return;if(d.t==='route')show(d)});
+ if(!KEY||KEY.charAt(0)==='_'){say('fail',{why:'key'});return}
+ const s=document.createElement('script');s.src='https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId='+encodeURIComponent(KEY);s.onerror=()=>say('fail',{why:'net'});
+ s.onload=()=>{try{map=new naver.maps.Map('m',{center:new naver.maps.LatLng(37.5665,126.978),zoom:14,scaleControl:false,mapDataControl:false,zoomControl:false});say('ready');if(pend)show(pend)}catch(e){say('fail',{why:'init'})}};document.head.appendChild(s)})();
+</script></html>

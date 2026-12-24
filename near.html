@@ -1,0 +1,14 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="robots" content="noindex"><title>땀방울숲 주변 시설</title>
+<script>
+// 땀방울숲 앱의 '내 주변에서 찾기' 전용. 앱이 보낸 현재 위치로 주변 시설 이름만 찾아 돌려주고, 위치는 저장하지 않아요.
+(function(){const KEY='__KAKAO_JS_KEY__',say=(t,x)=>parent!==window&&parent.postMessage(Object.assign({src:'ddnear',t:t},x||{}),'*');
+ const ok=o=>['https://localhost','capacitor://localhost','https://gachihankki.com','https://www.gachihankki.com'].includes(o)||/^http:\/\/localhost(:\d+)?$/.test(o);
+ const anc=location.ancestorOrigins;if(parent===window||(anc&&anc.length&&!ok(anc[0])))return;let ps=null;
+ function near(d){const K=kakao.maps,at=new K.LatLng(d.lat,d.lng),qs=(d.qs||[]).slice(0,3),all={};let left=qs.length;if(!left)return say('near',{id:d.id,list:[]});
+  const done=()=>{if(--left)return;say('near',{id:d.id,list:Object.values(all).sort((a,b)=>a.m-b.m).slice(0,6)})};
+  for(const q of qs)ps.keywordSearch(q,(r,st)=>{if(st===K.services.Status.OK)for(const x of r)all[x.id]={n:x.place_name,a:x.road_address_name||x.address_name||'',m:Number(x.distance)||0};done()},{location:at,radius:400,sort:K.services.SortBy.DISTANCE,size:8})}
+ addEventListener('message',e=>{const d=e.data;if(e.source!==parent||!ok(e.origin)||!d||d.src!=='ddapp'||d.t!=='near'||!ps)return;if(!(Math.abs(d.lat)<=90&&Math.abs(d.lng)<=180))return;try{near(d)}catch(x){say('near',{id:d.id,list:[]})}});
+ if(!KEY||KEY.charAt(0)==='_'){say('fail',{why:'key'});return}
+ const s=document.createElement('script');s.src='https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&libraries=services&appkey='+encodeURIComponent(KEY);s.onerror=()=>say('fail',{why:'net'});
+ s.onload=()=>{try{kakao.maps.load(()=>{ps=new kakao.maps.services.Places();say('ready')})}catch(e){say('fail',{why:'init'})}};document.head.appendChild(s)})();
+</script></html>

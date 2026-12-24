@@ -7,7 +7,10 @@
  function near(d){const K=kakao.maps,at=new K.LatLng(d.lat,d.lng),qs=(d.qs||[]).slice(0,3),all={};let left=qs.length;if(!left)return say('near',{id:d.id,list:[]});
   const done=()=>{if(--left)return;say('near',{id:d.id,list:Object.values(all).sort((a,b)=>a.m-b.m).slice(0,6)})};
   for(const q of qs)ps.keywordSearch(q,(r,st)=>{if(st===K.services.Status.OK)for(const x of r)all[x.id]={n:x.place_name,a:x.road_address_name||x.address_name||'',m:Number(x.distance)||0};done()},{location:at,radius:400,sort:K.services.SortBy.DISTANCE,size:8})}
- addEventListener('message',e=>{const d=e.data;if(e.source!==parent||!ok(e.origin)||!d||d.src!=='ddapp'||d.t!=='near'||!ps)return;if(!(Math.abs(d.lat)<=90&&Math.abs(d.lng)<=180))return;try{near(d)}catch(x){say('near',{id:d.id,list:[]})}});
+ // 이름으로 찾기: 적은 글자로 업체 이름을 찾아요. 위치를 알면 가까운 곳이 먼저 나와요
+ function find(d){const K=kakao.maps,q=String(d.q||'').slice(0,30),has=Math.abs(d.lat)<=90&&Math.abs(d.lng)<=180,o=has?{location:new K.LatLng(d.lat,d.lng),size:6}:{size:6};
+  ps.keywordSearch(q,(r,st)=>say('near',{id:d.id,list:st===K.services.Status.OK?r.slice(0,6).map(x=>({n:x.place_name,a:x.road_address_name||x.address_name||'',m:has?Number(x.distance)||0:0})):[]}),o)}
+ addEventListener('message',e=>{const d=e.data;if(e.source!==parent||!ok(e.origin)||!d||d.src!=='ddapp'||!ps)return;try{if(d.t==='find'&&String(d.q||'').trim().length>=2)return find(d);if(d.t!=='near'||!(Math.abs(d.lat)<=90&&Math.abs(d.lng)<=180))return;near(d)}catch(x){say('near',{id:d.id,list:[]})}});
  if(!KEY||KEY.charAt(0)==='_'){say('fail',{why:'key'});return}
  const s=document.createElement('script');s.src='https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&libraries=services&appkey='+encodeURIComponent(KEY);s.onerror=()=>say('fail',{why:'net'});
  s.onload=()=>{try{kakao.maps.load(()=>{ps=new kakao.maps.services.Places();say('ready')})}catch(e){say('fail',{why:'init'})}};document.head.appendChild(s)})();

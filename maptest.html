@@ -1,0 +1,7 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>지도 시험</title>
+<style>body{font:14px sans-serif;margin:12px}iframe#m{width:100%;height:360px;border:1px solid #ccc;border-radius:12px}pre{white-space:pre-wrap}</style>
+<h3>지도 시험 (곧 지울 페이지)</h3><iframe id="m" src="map.html"></iframe><pre id="log">기다리는 중</pre><iframe id="n" src="near.html" style="width:0;height:0;border:0"></iframe>
+<script>const L=document.getElementById('log'),m=document.getElementById('m'),n=document.getElementById('n'),log=t=>L.textContent+='\n'+t;
+addEventListener('message',e=>{const d=e.data;if(!d||e.origin!==location.origin)return;
+ if(d.src==='ddmap'){log('지도: '+d.t+(d.why?' ('+d.why+')':''));if(d.t==='ready')m.contentWindow.postMessage({src:'ddapp',t:'route',segs:[[[37.5446,127.0557],[37.5452,127.0570],[37.5463,127.0578],[37.5470,127.0569],[37.5466,127.0552]]]},location.origin)}
+ if(d.src==='ddnear'){if(d.t==='ready'){log('주변 찾기: ready');n.contentWindow.postMessage({src:'ddapp',t:'near',id:1,lat:37.5446,lng:127.0557,qs:['헬스장','피트니스']},location.origin)}else if(d.t==='near')log('주변 찾기 결과 '+d.list.length+'곳: '+d.list.map(p=>p.n+' '+p.m+'m').join(', '));else log('주변 찾기: '+d.t+(d.why?' ('+d.why+')':''))}});</script></html>

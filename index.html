@@ -1,1 +1,431 @@
-<!doctype html><html lang="ko"><head><link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>사진 한 장으로 칼로리, 친구와 함께 · 땀방울숲</title> <style>body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;max-width:760px;margin:0 auto;padding:28px 20px 60px;color:#16231b;line-height:1.7} h1{font-size:26px;letter-spacing:-.4px}h2{font-size:18px;margin-top:28px}table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}td,th{border:1px solid #dfe5e1;padding:8px;text-align:left;vertical-align:top}th{background:#f3f7f4} a{color:#1f9d55}.top{display:flex;gap:14px;font-size:14px;margin-bottom:24px}.top b{margin-right:auto;color:#1f9d55}.btn{display:inline-block;background:#1f9d55;color:#fff;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:700}small{color:#6b776f}</style></head><body> <div class="top"><b>땀방울숲</b><a href="index.html">소개</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="support.html">문의</a></div><h1>땀방울숲</h1><p style="font-size:19px">사진 한 장으로 칼로리, 친구와 함께 건강 습관.</p> <ul><li>음식 사진을 찍으면 AI가 칼로리와 영양소를 계산해요</li><li>오늘 식단에 반응하는 장기 캐릭터 리포트</li><li>내 기록을 아는 AI 건강 코치</li><li>복약·영양제 알림, 걸음 수 자동 기록</li><li>친구 랭킹, 1:1 대결, 15가지 챌린지</li></ul> <p>지금 모든 기능이 무료예요. 앱스토어와 구글 플레이에서 곧 만나요.</p><p><small>주식회사 아쿠아모리 · 문의 aquamori.kr@gmail.com</small></p></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8fff7">
+  <meta name="color-scheme" content="light">
+  <title>땀방울숲 · AI 운동 코치와 사진 식단 기록</title>
+  <meta name="description" content="AI 코치와 운동하고, 사진 한 장으로 식단을 기록해요. 땀방울숲의 3D 마을을 산책하고 아바타를 입혀 보세요. 내가 꾸민 숲은 그림으로 간직할 수 있어요.">
+  <link rel="canonical" href="https://gachihankki.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="땀방울숲">
+  <meta property="og:url" content="https://gachihankki.com/">
+  <meta property="og:title" content="땀 한 방울이 숲이 되는 곳 · 땀방울숲">
+  <meta property="og:description" content="AI 코치와 운동하고, 사진으로 식단을 남겨요. 밥이와 땀이가 기다리는 숲에서 만나요.">
+  <meta property="og:image" content="https://gachihankki.com/wood/together.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="새싹 광장 분수 앞에서 손을 맞대고 웃는 밥이와 땀이">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://gachihankki.com/wood/together.jpg">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="wood/icon.png">
+  <link rel="preload" href="wood/day-phone.webp" as="image" media="(max-width: 559px), (max-width: 839px) and (min-height: 546px)" fetchpriority="high">
+  <link rel="preload" href="wood/day.webp" as="image" media="(min-width: 840px), (min-width: 560px) and (max-height: 545px)" fetchpriority="high">
+  <link rel="preload" href="bud.woff2" as="font" crossorigin type="font/woff2">
+  <link rel="stylesheet" href="forest.css">
+  <script defer src="forest.js"></script>
+  <script defer src="fitting/closet.js"></script>
+  <script defer src="glade/paper.js"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MobileApplication","name":"땀방울숲","url":"https://gachihankki.com/","image":"https://gachihankki.com/wood/together.jpg","inLanguage":"ko-KR","applicationCategory":"HealthApplication","operatingSystem":"Android","downloadUrl":"https://play.google.com/store/apps/details?id=kr.aquamori.gachihankki","description":"운동 자세와 횟수를 확인하고 식단과 운동을 기록하는 건강 습관 앱입니다.","publisher":{"@type":"Organization","name":"주식회사 아쿠아모리"}}
+  </script>
+</head>
+<body>
+<svg style="position:absolute; width:0; height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="playstore" viewBox="0 0 24 26"><path fill="#46caff" d="M1.6 1.3C1 1.8.8 2.45.8 3.45v19.1c0 1 .33 1.75.8 2.15L14.1 13Z"/><path fill="#ffc444" d="M17.6 8.85 13 13l4.6 4.15 4.15-2.36q3.1-1.78 0-3.58z"/><path fill="#fb5359" d="m1.6 24.7 11.5-11.8 4.5 4.25-13.4 7.57q-1.53.88-2.6-.02"/><path fill="#48dd95" d="m1.6 1.3 11.5 11.8 4.5-4.25-13.4-7.57Q2.67.4 1.6 1.3"/></symbol>
+<symbol id="ios" viewBox="0 0 24 28"><path fill="currentColor" d="M16.9 1c.12 1.55-.52 3.1-1.36 4.13-1.06 1.31-2.58 2.16-4.1 2.04-.18-1.5.55-3.14 1.46-4.14C13.8 2 15.51 1.07 16.9 1ZM21.9 19.8c-.64 1.52-1.27 2.7-2.1 3.9-1.17 1.67-2.21 3.02-3.94 3.02-1.51 0-2.23-1.01-4.14-1.01-1.95 0-2.79 1.03-4.2 1.03-1.65 0-2.79-1.44-3.94-3.04C.38 19.2-.32 12.38 2.45 9.43a6.1 6.1 0 014.42-2.1c1.76 0 3.12 1.08 4.63 1.08 1.4 0 3.05-1.13 4.97-1.13 1.51 0 3.77.65 5.06 2.72-4.43 2.5-3.84 8.15.37 9.8Z"/></symbol>
+
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6.5 4.8c0-1.1 1.15-1.72 2.1-1.12l11 7.05c.99.6.99 1.92 0 2.54l-11 7.05c-.95.6-2.1-.06-2.1-1.12z" stroke="none" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.8"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.9 1.9m11 11 1.9 1.9m-14.8 0L6.5 17.5m11-11 1.9-1.9"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.7 14.4A9.1 9.1 0 0 1 9.6 3.3a9.1 9.1 0 1 0 11.1 11.1Z"/><path d="m17 2 .8 3.2L21 6l-3.2.8L17 10l-.8-3.2L13 6l3.2-.8Z" fill="currentColor" stroke-width="1"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9.25l5.5 5.5m0-5.5L16 14.75"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m2 5 7-2.5 6 3L22 3v16l-7 2.5-6-3L2 21zM9 2.5v16m6-13v16"/></symbol>
+<symbol id="i-frame" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m0 8v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3m0-8V5a2 2 0 0 0-2-2h-3"/><circle r="4" cx="12" cy="12"/></symbol>
+<symbol id="i-closet" viewBox="0 0 24 24"><path d="M9 5.5a3 3 0 1 1 4.3 2.73c-1.02.5-1.3.64-1.3 2.57l9.25 6.05c1.19.8.76 2.65-.7 2.65H3.45c-1.46 0-1.89-1.85-.7-2.65L12 10.8"/></symbol>
+<symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 20v-6C11 8 5 8.5 2.5 9c.2 5.5 4.7 8.2 9.5 6m0-2C11 6 15.5 3 21.2 3c.3 6-3.6 10.4-9.2 10ZM8 21h8"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M2 9q0-2 2-2h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-8.5 14-8.5 14 0m0-17a4 4 0 0 1 0 8m1 3q4.5 1 5 6"/></symbol>
+<symbol id="i-postcard" viewBox="0 0 24 24"><rect x="2.6" y="4.5" width="18.8" height="15" rx="3"/><path d="M3.2 7 12 13l8.8-6M3.5 18l6.1-6.5m10.9 6.5-6.1-6.5"/></symbol>
+<symbol id="i-still" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="17" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m3 17 4-4 3.5 3.5 6-6 5 5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path stroke-width="2.7" d="M4 12.5 9.5 18 20 6.7"/></symbol>
+<symbol id="i-spin" viewBox="0 0 24 24"><path d="M5 10C0 12 1 17 12 17s12-5 7-7"/><path d="M8 11V8a4 4 0 1 1 8 0v3M12 20v1"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10 7-4M8 14l7 4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="i-weather" viewBox="0 0 24 24"><path d="M7 17a5 5 0 1 1 3.3-8.8A4 4 0 0 1 17 10h.8a3.5 3.5 0 0 1 .2 7H7ZM6 20l-1 2m7-2-1 2m7-2-1 2M15 6.5a3.3 3.3 0 1 1 4.4 3.8"/></symbol>
+<symbol id="i-shirt" viewBox="0 0 24 24"><path d="M9 3 2 7l2 5 3-1v10h10V11l3 1 2-5-7-4a3 3 0 0 1-6 0Z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></symbol>
+</defs></svg>
+<a class="skip" href="#content">본문 바로가기</a>
+<header class="mast" id="mast">
+ <div class="wrap bar">
+  <a class="brand" href="#start" aria-label="땀방울숲 처음으로"><img width="60" height="34" alt="" src="mark.svg">땀방울숲</a>
+  <nav aria-label="주요 메뉴" id="nav">
+   <a href="#town">마을 산책</a><a href="#wardrobe">아바타 옷장</a><a href="#garden">나만의 숲</a><a href="#move">AI 코치</a><a href="#friends">우리끼리</a>
+  </nav>
+  <div class="tools">
+   <a class="pill mast-download" href="#begin" data-install>앱 다운로드</a>
+   <button type="button" class="circle" id="menu" aria-expanded="false" aria-label="메뉴 열기" aria-controls="nav"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+ </div>
+</header>
+<main id="content">
+ <section class="morning" id="start" aria-labelledby="welcome" aria-describedby="greeting-description">
+  <p class="sr" id="greeting-description">새싹 광장 분수 앞에서 밥이와 땀이가 반갑게 인사해요.</p>
+  <div class="hero-scene" aria-hidden="true">
+   <picture class="now" id="summer">
+    <source media="(max-width: 559px), (max-width: 839px) and (min-height: 546px)" srcset="wood/day-phone.webp">
+    <img src="wood/day.webp" fetchpriority="high" width="1792" height="1008" alt="">
+   </picture>
+   <video id="greeting" class="now" playsinline muted loop preload="none" disablepictureinpicture tabindex="-1"></video>
+   <picture class="now" id="evening">
+    <img id="moonlight" width="2000" height="1120" alt="" decoding="async">
+   </picture>
+  </div>
+  <div class="wrap main-plan">
+   <div class="hello">
+    <p class="preamble"><img src="screens/bead.svg" alt="" width="18" height="22">함께하는 운동·식단 기록 앱</p>
+    <h1 id="welcome">땀 한 방울이<br><span>숲이 되는 곳<svg class="sprigs" aria-hidden="true" viewBox="0 0 82 62"><path fill="#68b834" d="M25 58Q-8 37 7 5Q41 16 25 58"/><path fill="#27a567" d="M31 58Q34 16 78 19Q73 57 31 58"/></svg></span></h1>
+    <p class="lead">AI 코치와 운동하고, 사진으로 식단을 남겨요.<br>기록할 때 받은 방울로 내 숲을 꾸며요.</p>
+    <div class="call">
+     <a class="pill primary" href="#town"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>숲 둘러보기</a>
+     <a class="pill view-film" data-film href="wood/story.mp4" aria-label="밥이와 땀이의 하루, 24초 영상 보기"><span><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>영상 보기 <small>24초</small></a>
+    </div>
+   </div>
+  </div>
+  <div class="control-rack">
+   <div role="group" class="sunset" aria-label="광장 풍경">
+    <button type="button" data-sky="day" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>낮</button>
+    <button type="button" data-sky="night" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>밤</button>
+   </div>
+   <button type="button" id="sound" class="circle" aria-label="숲소리" title="숲소리" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-mute"/></svg></button>
+   <button type="button" id="motion" class="circle" aria-label="인사 동작 재생" title="인사 동작 재생"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+  </div>
+ </section>
+ <noscript><p class="wrap note">디자인 체험과 영상 모음에는 자바스크립트가 필요해요. <a href="#begin">앱 다운로드 보기</a></p></noscript>
+ <section id="town" class="town pad" aria-labelledby="town-title">
+  <div class="wrap atlas">
+   <div class="town-title">
+    <p class="eyeline"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>3D 마을 <span class="edition">새 버전 미리보기</span></p>
+    <h2 id="town-title">오늘은 어디서<br>땀 흘릴까요?</h2>
+    <p class="copy">광장부터 수영장까지, 가고 싶은 곳을 눌러 보세요.<br class="desktop">서울에 비가 오면 마을에도 비가 내려요.</p>
+   </div>
+   <div class="island" id="island" role="group" aria-label="둘러볼 장소">
+    <img src="wood/island.webp" alt="광장 둘레에 운동 시설 여섯 곳과 솔바람 다리가 있는 숲" width="1600" height="1366" loading="lazy" decoding="async" fetchpriority="low">
+    <button type="button" style="--left:50%;--top:38.4%" data-spot="plaza" aria-pressed="true" aria-controls="stop">새싹 광장</button>
+    <button type="button" style="--left:51%;--top:17%" data-spot="gym" aria-pressed="false" aria-controls="stop">피트니스센터</button>
+    <button type="button" style="--left:71.5%;--top:30.4%" data-spot="pool" aria-pressed="false" aria-controls="stop">수영장</button>
+    <button type="button" style="--left:72.5%;--top:49.5%" data-spot="park" aria-pressed="false" aria-controls="stop">야외공원</button>
+    <button type="button" style="--left:48.8%;--top:58.5%" data-spot="studio" aria-pressed="false" aria-controls="stop">스튜디오</button>
+    <button type="button" style="--left:28.5%;--top:47.4%" data-spot="tennis" aria-pressed="false" aria-controls="stop">라켓 코트</button>
+    <button type="button" style="--left:28%;--top:28.6%" data-spot="arena" aria-pressed="false" aria-controls="stop">실내체육관</button>
+    <button type="button" style="--left:47.8%;--top:74.8%" data-spot="brook" aria-pressed="false" aria-controls="stop">솔바람 다리</button>
+   </div>
+   <div class="stop-group">
+    <button type="button" id="stop" aria-haspopup="dialog" aria-label="새싹 광장 풍경 크게 보기">
+     <img id="stop-photo" src="wood/Fountain.webp" width="1104" height="690" alt="" loading="lazy" decoding="async">
+     <span aria-live="polite" aria-atomic="true"><strong id="stop-name">새싹 광장</strong><span id="stop-caption">분수 앞에서 밥이와 땀이를 만나요.</span></span>
+    </button>
+    <div class="row links">
+     <button type="button" data-gallery="town"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>마을 앱 화면</button>
+     <button type="button" data-gallery="sky"><svg class="icon" aria-hidden="true"><use href="#i-weather"/></svg>서울 날씨 예시</button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="wardrobe" class="wardrobe pad" aria-labelledby="looks-title">
+  <div class="wrap fitting" id="fitting" data-season="spring">
+   <div class="looks-intro">
+    <p class="eyeline"><svg class="icon" aria-hidden="true"><use href="#i-closet"/></svg>아바타 옷장 <span class="edition">새 버전 미리보기</span></p>
+    <h2 id="looks-title">오늘의 나는<br>어떤 모습일까?</h2>
+    <p class="copy">꽃잎 머리핀부터 개구리 모자까지.<br>열두 달의 옷을 입혀 보고, 한 바퀴 돌려 보세요.</p>
+   </div>
+   <div class="runway">
+    <div class="mirror" id="mirror" aria-busy="false">
+     <div class="sunny" aria-hidden="true"></div>
+     <img src="fitting/04.webp" id="portrait" width="720" height="720" alt="벚꽃 나들이 세트를 입은 아바타" loading="lazy" decoding="async">
+     <span class="rotation-hint" id="rotation-hint" hidden>좌우로 끌어 보세요</span>
+    </div>
+    <div class="runway-bar" id="spin-panel" hidden>
+     <button type="button" data-turn="spin" class="pill"><svg class="icon" aria-hidden="true"><use href="#i-spin"/></svg><span>한 바퀴</span></button>
+     <button type="button" data-turn="home" class="pill"><svg class="icon" aria-hidden="true"><use href="#i-frame"/></svg>정면</button>
+    </div>
+   </div>
+   <div class="rack">
+    <div class="swatches" id="months" role="group" aria-label="입어 볼 월별 의상"></div>
+    <div class="selection" aria-live="polite" aria-atomic="true">
+     <h3 id="outfit-name">꽃잎 따라 소풍</h3><p id="outfit-items">벚꽃 머리핀 · 벚꽃 나들이 세트 · 해돋이 샌들 · 벚꽃 흩날리는 길</p>
+    </div>
+    <p class="error" id="closet-message" role="status" hidden></p>
+    <div class="row links"><button type="button" data-gallery="wardrobe"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>옷장 앱 화면</button></div>
+   </div>
+  </div>
+ </section>
+ <section id="garden" class="garden pad" aria-labelledby="garden-title">
+  <div class="wrap planner">
+   <div class="garden-title">
+    <p class="eyeline"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg>나만의 숲 <span class="edition">새 버전 미리보기</span></p>
+    <h2 id="garden-title">내가 꾸민 숲에<br>놀러 올래?</h2>
+    <p class="copy">소품을 눌러 놓고, 그림 안에서 옮겨 보세요.<br>다 꾸민 숲은 한 장의 그림으로 저장할 수 있어요.</p>
+   </div>
+   <div class="sketch">
+    <div class="sketch-head">
+     <label class="picker">
+      <span class="sr">예시 숲 고르기</span>
+      <select aria-label="예시 숲 고르기" id="sample" disabled><option>한 바퀴 더</option></select>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+     </label>
+     <button type="button" id="undo" disabled>되돌리기</button>
+     <button type="button" id="restore" disabled>처음으로</button>
+    </div>
+    <div class="drawing" id="drawing">
+     <img id="paper-cover" src="glade/sample.svg" loading="lazy" width="360" height="540" alt="토끼와 다람쥐, 땀이가 달리는 운동장">
+     <svg id="paper" viewBox="0 0 360 540" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="내가 꾸미는 숲" aria-describedby="instructions" hidden></svg>
+    </div>
+    <div class="paper-save">
+     <button type="button" class="pill primary" id="save" disabled><svg class="icon" aria-hidden="true"><use href="#i-still"/></svg><span>그림 저장</span></button>
+     <button type="button" class="pill share" id="share" hidden><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>공유</button>
+    </div>
+    <button type="button" id="open-letter" aria-haspopup="dialog" aria-controls="letter" disabled><svg class="icon" aria-hidden="true"><use href="#i-postcard"/></svg>친구에게 줄 엽서 만들기</button>
+   </div>
+   <div class="shop">
+    <div class="shelf-title"><h3>숲속 잡화점</h3><span id="prop-count">소품 40종</span></div>
+    <div id="categories" class="categories" role="group" aria-label="소품 종류"></div>
+    <div id="props" class="stickers" role="group" aria-label="소품 고르기"></div>
+    <p class="small-help" id="instructions">소품을 다시 누르면 빠져요. 하늘은 둘 중 하나를 골라요. 그림 속 소품은 방향키로도 옮길 수 있어요.</p>
+    <p role="status" class="small-help desk-status" id="desk-message"></p>
+    <div class="row links"><button type="button" data-gallery="garden"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>나만의 숲 앱 화면</button></div>
+   </div>
+  </div>
+ </section>
+ <section id="move" class="coach pad" aria-labelledby="coach-title">
+  <div class="wrap practice">
+   <div class="coach-title">
+    <p class="eyeline"><svg class="icon" aria-hidden="true"><use href="#i-frame"/></svg>AI 운동 코치</p>
+    <h2 id="coach-title">몇 개 했더라?<br><span>세는 건 코치에게.</span></h2>
+    <p class="copy">AI가 횟수를 세고 운동 자세를 짚어 줘요.<br>세트가 끝나면 동작을 하나씩 다시 볼 수 있어요.</p>
+   </div>
+   <div class="practice-picture">
+    <svg class="pulse" viewBox="0 0 700 280" aria-hidden="true"><path d="M5 180H80L100 135L133 217L170 19L205 180H462L490 110L530 241L580 54L612 180H698" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <button class="phone" data-gallery="coach" aria-label="AI 코치 앱 화면 확대">
+     <img id="workout" width="450" height="964" src="screens/pose.webp" alt="스쿼트 횟수와 무릎 각도를 보여 주는 자세 코칭 화면" loading="lazy">
+    </button>
+    <div class="gauge" id="gauge" aria-hidden="true">
+     <span>스쿼트</span><b id="count">10회</b>
+     <span>무릎 각도</span><b id="knee">90°</b>
+    </div>
+   </div>
+   <div class="coach-menu">
+    <div class="modes" id="coach-modes" role="group" aria-label="AI 코치 화면">
+     <button type="button" aria-pressed="true" data-step="pose">자세 코칭</button>
+     <button type="button" aria-pressed="false" data-step="sets">세트 리포트</button>
+     <button type="button" aria-pressed="false" data-step="rep">다시보기</button>
+     <button type="button" aria-pressed="false" data-step="alignment">체형 분석</button>
+     <button type="button" aria-pressed="false" data-step="routine">맞춤 루틴</button>
+    </div>
+    <div class="coach-info">
+     <div id="try-it">
+      <label for="moves">밀어서 스쿼트 동작을 확인해 보세요.</label>
+      <input id="moves" type="range" min="0" max="13" value="0" aria-valuetext="10회, 무릎 각도 90도">
+     </div>
+     <p class="step-caption" aria-live="polite" id="step-caption" hidden></p>
+    </div>
+    <button type="button" class="pill lime" data-open="exercise-list"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>운동 50종 살펴보기</button>
+   </div>
+  </div>
+ </section>
+ <section id="photo" class="daily pad" aria-labelledby="daily-title">
+  <div class="wrap">
+   <div class="daily-head"><p class="eyeline"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>사진 식단 기록</p><h2 id="daily-title">먹기 전에 딱 한 장.</h2>
+    <p class="copy">음식을 찍으면 AI가 메뉴와 열량을 추정해요.<br>내가 먹은 양에 맞게 고치고, 오늘의 영양 기록을 확인해요.</p>
+   </div>
+   <div class="daily-strip" id="daily-strip">
+    <button data-gallery="meal" data-image="meal" aria-label="식사 사진 선택 화면 크게 보기">
+     <span>사진 고르기</span><span class="phone"><img src="screens/meal.webp" width="450" height="964" decoding="async" loading="lazy" alt="식사 사진을 찍거나 앨범에서 고르는 화면"></span>
+    </button>
+    <button data-gallery="meal" data-image="review" aria-label="음식 양을 조절하는 화면 크게 보기">
+     <span>먹은 양 확인하기</span><span class="phone"><img src="record/meal.webp" width="792" height="1721" decoding="async" loading="lazy" alt="비빔밥의 양과 예상 열량을 확인하는 화면"></span>
+    </button>
+    <button data-gallery="meal" data-image="nutrition" aria-label="영양 기록 화면 크게 보기">
+     <span>하루 기록 보기</span><span class="phone"><img src="record/nutrition.webp" width="792" height="1721" decoding="async" loading="lazy" alt="하루 동안의 영양소 비율과 열량 기록"></span>
+    </button>
+    <img class="rice" alt="" src="bab_meal.webp" width="370" height="360" loading="lazy" decoding="async">
+   </div>
+   <button type="button" class="pill pale" data-gallery="meal"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>식단 앱 화면 보기</button>
+  </div>
+ </section>
+ <section id="friends" class="friends pad" aria-labelledby="friend-title">
+  <div class="wrap clearing">
+   <div class="scrapbook" aria-hidden="true">
+    <span class="phone"><img src="screens/group.webp" width="450" height="964" alt="" decoding="async" loading="lazy"></span>
+    <img class="souvenir" src="wood/hello.webp" width="540" height="960" alt="" decoding="async" loading="lazy">
+   </div>
+   <div class="group-copy">
+    <p class="eyeline"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg>우리끼리</p>
+    <h2 id="friend-title">혼자 걷던 길에<br>친구가 생겼어요.</h2>
+    <p class="copy">가족, 친구와 그룹을 만들고 운동과 식단을 나눠요.<br>오늘도 해낸 친구에게 하트로 응원을 보내요.</p>
+    <div class="row links">
+     <button data-gallery="group"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>그룹 앱 화면</button>
+     <button data-gallery="memory"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>기념사진 미리보기</button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="answers pad" aria-labelledby="faq-title">
+  <div class="wrap faq">
+   <div>
+    <h2 id="faq-title">궁금한 게 있나요?</h2>
+    <a class="trail-link" href="journey.html"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg>한 방울의 여행으로 앱 둘러보기</a>
+   </div>
+   <div class="faq-list">
+    <details>
+     <summary>이 화면을 지금 앱에서 볼 수 있나요?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+     <p>새싹 광장, 계절 옷장과 새싹 운동마을 소품은 새 버전 미리보기예요. 스토어에서 받는 버전과 화면이나 기능이 다를 수 있어요. 이 페이지의 앱 화면은 테스트 계정으로 촬영했어요.</p>
+    </details>
+    <details>
+     <summary>방울은 어떻게 모아요?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+     <p>운동이나 식단을 기록하면 방울을 받아요. 운동을 쉬는 날엔 출석하거나 다른 숲을 구경하며 모을 수도 있어요. 모은 방울로 아바타에게 새 운동화를 신겨 주고, 내 숲에 놓을 소품도 골라 보세요.</p>
+    </details>
+    <details>
+     <summary>제가 사는 곳의 날씨가 숲에 보이나요?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+     <p>마을은 서울시청 부근의 날씨와 한국 시각을 함께 써요. 날씨를 보여주기 위해 내 위치를 묻지 않아요. 홈페이지의 낮과 밤, 비와 눈은 미리 볼 수 있게 준비한 장면이에요.</p>
+    </details>
+    <details>
+     <summary>여기서 꾸민 숲을 앱으로 가져갈 수 있나요?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+     <p>여기서 고른 의상과 소품은 앱 계정에 저장되지 않아요. <a href="#garden">나만의 숲</a>에서 그림 저장을 누르면 꾸민 모습을 PNG 파일로 간직할 수 있어요. 엽서에는 원하는 문구와 Google Play QR 코드를 넣을 수 있어요. 그림은 이 기기에서 만들어요.</p>
+    </details>
+    <details>
+     <summary>아이폰에서도 내려받을 수 있나요?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+     <p>현재는 안드로이드용 Google Play 링크를 제공하고 있어요. App Store 출시는 준비 중이에요. 아이폰에서도 이 페이지의 숲 꾸미기와 앱 미리보기를 즐길 수 있어요.</p>
+    </details>
+   </div>
+  </div>
+ </section>
+ <section id="begin" class="begin" aria-labelledby="start-title">
+  <div class="wrap closing">
+   <div>
+    <p class="eyeline"><img src="screens/bead.svg" alt="" width="19" height="24">땀방울숲</p>
+    <h2 id="start-title">오늘의 첫 방울을<br>모아 볼까요?</h2>
+    <a class="app-tour" href="wood/inside.mp4" data-tour aria-label="새 버전 앱 화면 15초 미리보기"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>앱 화면 15초 미리보기</a>
+    <div class="stores">
+     <a href="https://play.google.com/store/apps/details?id=kr.aquamori.gachihankki" class="pill google" target="_blank" rel="noopener"><svg aria-hidden="true" width="23" height="26"><use href="#playstore"/></svg>Google Play에서 받기</a>
+     <span class="apple"><svg aria-hidden="true" width="18" height="21"><use href="#ios"/></svg>App Store 준비 중</span>
+    </div>
+    <p class="legal">미리 본 일부 기능은 스토어 버전과 다를 수 있어요.</p>
+   </div>
+   <a class="play-code" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=kr.aquamori.gachihankki"><img src="scan.svg" width="164" height="164" alt="Google Play 다운로드 QR 코드" loading="lazy">휴대폰으로 스캔하세요</a>
+  </div>
+ </section>
+</main>
+<footer>
+ <div class="wrap log">
+  <a class="brand" href="#start"><img src="mark.svg" width="50" height="29" alt="">땀방울숲</a>
+  <div><a href="https://gachihankki.com/privacy.html">개인정보처리방침</a><a href="https://gachihankki.com/terms.html">이용약관</a><a href="https://gachihankki.com/support.html">고객지원</a><a href="licenses.txt">라이선스</a></div>
+  <small>© 주식회사 아쿠아모리</small>
+ </div>
+</footer>
+
+<dialog id="film" class="film" aria-labelledby="film-heading">
+ <button type="button" class="circle close" aria-label="영상 닫기" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+ <h2 id="film-heading" class="sr">밥이와 땀이의 하루</h2>
+ <video id="story" playsinline controls preload="none" width="720" height="1280" poster="wood/story.webp" aria-label="밥이와 땀이의 하루, 24초 단편">
+  <source src="wood/story.mp4" type="video/mp4">
+  <track kind="captions" src="wood/korean.vtt" label="한국어" srclang="ko">
+  <a href="wood/story.mp4">24초 영상 열기</a>
+ </video>
+ <div class="film-caption"><b>밥이와 땀이의 하루</b><span>24초 · 숲 이야기</span></div>
+</dialog>
+<dialog id="tour" class="film" aria-labelledby="tour-heading">
+ <button type="button" class="circle close" aria-label="앱 미리보기 닫기" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+ <h2 id="tour-heading" class="sr">운동하면 뭐가 자랄까?</h2>
+ <video id="inside" playsinline controls preload="none" width="720" height="1280" aria-label="운동과 식단 기록부터 옷장과 나만의 숲까지, 새 버전 미리보기">
+  <source src="wood/inside.mp4" type="video/mp4">
+  <track kind="captions" src="wood/inside.vtt" label="한국어" srclang="ko">
+  <a href="wood/inside.mp4">15초 영상 열기</a>
+ </video>
+ <div class="film-caption"><b>새 버전 미리보기</b><span>15초 · 시험판 화면</span></div>
+</dialog>
+<dialog id="install" class="install" aria-labelledby="install-heading">
+ <div class="dismiss"><button type="button" class="circle close" aria-label="다운로드 창 닫기" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+ <img alt="" width="56" height="32" src="mark.svg">
+ <h2 id="install-heading"><span class="store-title">땀방울숲 내려받기</span><span class="apple-choice">App Store 출시 준비 중</span></h2>
+ <div class="apple-choice">
+  <p>지금은 여기서 나만의 숲을 꾸미고<br>친구에게 보낼 엽서를 만들 수 있어요.</p>
+  <a id="ios-try" href="#garden" class="pill primary"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg>내 숲 꾸미기</a>
+ </div>
+ <p class="qr-guide">휴대폰 카메라로 QR 코드를 비춰 보세요.</p>
+ <img src="scan.svg" class="qr-image" alt="Google Play에서 땀방울숲을 내려받는 QR 코드" width="200" height="200" loading="lazy">
+ <a href="https://play.google.com/store/apps/details?id=kr.aquamori.gachihankki" class="pill google" target="_blank" rel="noopener"><svg aria-hidden="true" width="23" height="26"><use href="#playstore"/></svg>Google Play에서 받기</a>
+ <p class="apple"><svg aria-hidden="true" width="18" height="21"><use href="#ios"/></svg>App Store 준비 중</p>
+ <p class="legal">새싹 광장과 옷장, 새싹 운동마을은 새 버전 미리보기예요. 스토어 버전과 다를 수 있어요.</p>
+</dialog>
+<dialog id="preview" aria-labelledby="preview-heading">
+ <div class="dismiss"><button class="circle close" type="button" aria-label="앱 미리보기 닫기" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+ <div class="viewer">
+  <div class="screen-space">
+   <img id="shot" alt="" draggable="false">
+   <video id="clip" playsinline controls muted preload="none" hidden aria-label="앱 화면 녹화"></video>
+  </div>
+  <div class="preview-copy">
+   <p class="eyeline">앱 미리보기</p>
+   <h2 id="preview-heading">앱 화면</h2>
+   <p id="shot-text" aria-live="polite"></p>
+   <div class="choices" role="group" aria-label="다른 앱 화면"></div>
+   <div class="row preview-action">
+    <button type="button" id="watch" class="pill primary" hidden><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>움직임 보기</span></button>
+    <a target="_blank" rel="noopener" id="expand" class="pill soft"><svg class="icon" aria-hidden="true"><use href="#i-frame"/></svg>크게 보기</a>
+   </div>
+   <p class="legal">테스트 계정으로 촬영한 화면이에요. 스토어 버전과 다를 수 있어요.</p>
+  </div>
+ </div>
+</dialog>
+<dialog id="landscape" class="landscape" aria-labelledby="spot-title">
+ <button type="button" class="circle close" aria-label="풍경 닫기" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+ <img id="spot-large" alt="">
+ <div class="landscape-text"><div><h2 id="spot-title">새싹 광장</h2><p id="spot-desc"></p></div><button type="button" data-gallery="town" class="pill primary"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>앱 화면</button></div>
+</dialog>
+<dialog id="exercise-list" aria-labelledby="list-title">
+ <div class="catalog-head">
+  <button type="button" class="circle close" aria-label="운동 목록 닫기" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <h2 id="list-title">AI 코치 운동 50종</h2>
+ </div>
+ <div class="catalog-body">
+ <label class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="search" placeholder="운동이나 부위 찾기" aria-label="운동이나 부위 찾기" type="search" maxlength="45" autocomplete="off"></label>
+ <div class="groups" role="group" aria-label="운동 종류"></div>
+ <p id="match" role="status"></p>
+ <div id="results"></div>
+ </div>
+</dialog>
+<dialog id="letter" class="letter" aria-labelledby="letter-title">
+ <div class="dismiss"><button type="button" class="circle close" aria-label="엽서 닫기" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+ <div class="letter-room">
+  <button id="letter-zoom" type="button" aria-expanded="false" aria-controls="letter-png" aria-label="엽서 크게 보기" disabled>
+   <span class="letter-art"><img alt="" id="letter-png" width="1080" height="1920" hidden></span>
+   <span class="zoom-word"><svg class="icon" aria-hidden="true"><use href="#i-frame"/></svg><span id="zoom-name">크게 보기</span></span>
+  </button>
+  <div class="letter-tools">
+   <h2 id="letter-title">숲에서 보낸 엽서</h2>
+   <p class="letter-copy">친구에게 건넬 말을 골라 보세요.</p>
+   <div id="line-picker" role="group" aria-label="엽서에 쓸 말">
+    <button type="button" data-greeting="0" aria-pressed="true">내 숲에 놀러 와!</button>
+    <button type="button" data-greeting="1" aria-pressed="false">같이 한 바퀴 걸을래?</button>
+    <button type="button" data-greeting="2" aria-pressed="false">오늘도 해냈다!</button>
+   </div>
+   <label class="qr-option" for="with-play"><input type="checkbox" id="with-play"> Google Play QR 코드 넣기</label>
+   <div class="letter-actions">
+    <button type="button" class="pill primary" id="save-card" disabled><svg class="icon" aria-hidden="true"><use href="#i-still"/></svg>엽서 저장</button>
+    <button type="button" class="pill soft" id="share-card" hidden><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>공유</button>
+   </div>
+   <p id="letter-status" class="small-help" role="status"></p>
+  </div>
+ </div>
+</dialog>
+<p id="notice" class="notice" aria-live="polite" aria-atomic="true"></p>
+</body></html>

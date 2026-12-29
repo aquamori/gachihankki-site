@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f9fcf2">
+<meta name="color-scheme" content="light">
+<title>한 방울의 여행 · 땀방울숲</title>
+<link rel="canonical" href="https://gachihankki.com/journey.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="땀방울숲">
+<meta property="og:url" content="https://gachihankki.com/journey.html">
+<meta property="og:title" content="한 방울의 여행 · 땀방울숲">
+<meta property="og:description" content="밥이와 땀이를 따라 운동하고 식단을 기록해 보세요. 마을과 나만의 숲까지 7개 장면으로 만나요.">
+<meta property="og:image" content="https://gachihankki.com/wood/together.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="새싹 광장에서 함께 웃는 밥이와 땀이">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gachihankki.com/wood/together.jpg">
+<link rel="apple-touch-icon" href="wood/icon.png">
+<meta name="description" content="AI 코치의 운동 50종과 체형 분석에 맞춘 추천 루틴, 사진으로 기록하는 식단까지. 가족과 친구가 함께 쓰는 무료 운동 기록 앱 땀방울숲.">
+<link rel="icon" href="app.webp">
+<link rel="preload" href="ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="rail/poster0.webp" as="image" fetchpriority="high" media="(prefers-reduced-motion: no-preference)">
+<link rel="preload" href="screens/pose.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+<script src="route.js" defer></script>
+<script src="entrance.js" defer></script>
+</head>
+<body>
+<svg style="position:absolute; width:0; height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="playstore" viewBox="0 0 24 26"><path fill="#46caff" d="M1.6 1.3C1 1.8.8 2.45.8 3.45v19.1c0 1 .33 1.75.8 2.15L14.1 13Z"/><path fill="#ffc444" d="M17.6 8.85 13 13l4.6 4.15 4.15-2.36q3.1-1.78 0-3.58z"/><path fill="#fb5359" d="m1.6 24.7 11.5-11.8 4.5 4.25-13.4 7.57q-1.53.88-2.6-.02"/><path fill="#48dd95" d="m1.6 1.3 11.5 11.8 4.5-4.25-13.4-7.57Q2.67.4 1.6 1.3"/></symbol>
+<symbol id="ios" viewBox="0 0 24 28"><path fill="currentColor" d="M16.9 1c.12 1.55-.52 3.1-1.36 4.13-1.06 1.31-2.58 2.16-4.1 2.04-.18-1.5.55-3.14 1.46-4.14C13.8 2 15.51 1.07 16.9 1ZM21.9 19.8c-.64 1.52-1.27 2.7-2.1 3.9-1.17 1.67-2.21 3.02-3.94 3.02-1.51 0-2.23-1.01-4.14-1.01-1.95 0-2.79 1.03-4.2 1.03-1.65 0-2.79-1.44-3.94-3.04C.38 19.2-.32 12.38 2.45 9.43a6.1 6.1 0 014.42-2.1c1.76 0 3.12 1.08 4.63 1.08 1.4 0 3.05-1.13 4.97-1.13 1.51 0 3.77.65 5.06 2.72-4.43 2.5-3.84 8.15.37 9.8Z"/></symbol>
+</defs></svg>
+<header>
+  <a class="brand" href="./" aria-label="땀방울숲 홈페이지로"><img src="mark.svg" width="62" height="36" alt="">땀방울숲</a>
+  <a class="download" data-download href="https://play.google.com/store/apps/details?id=kr.aquamori.gachihankki">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m-4.5-4L12 14.5 16.5 10M4 15v3q0 2 2 2h12q2 0 2-2v-3"/></svg>앱 다운로드</a>
+</header>
+<main>
+ <div class="journey">
+  <div id="sky" aria-hidden="true"></div>
+  <svg id="pass" aria-hidden="true" fill="none" stroke-linecap="round"><path stroke="#fffbdc"/><path/><path stroke="#fff9d6"/></svg>
+  <div id="cloudbank" aria-hidden="true"><img src="vapor.webp" alt=""><img src="mist.webp" alt=""></div>
+  <div id="filmstrip" aria-hidden="true"></div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="flying" aria-hidden="true"></div>
+  <img src="bead.webp" id="guide" alt="" aria-hidden="true">
+  <button type="button" id="handset" class="device" data-show="pose,sets,rep,alignment,routine" aria-label="AI 자세 코칭 시연 확대" hidden>
+    <span><img src="screens/pose.webp" alt="" fetchpriority="high"><img src="screens/sets.webp" alt=""><img src="screens/rep.webp" alt=""><img src="screens/alignment.webp" alt="" decoding="async"><img src="screens/routine.webp" alt="" decoding="async"><img src="screens/meal.webp" alt="" decoding="async" fetchpriority="low"><img src="screens/bibimbap-review.webp" alt="" decoding="async" fetchpriority="low"><img src="screens/catalog.webp" alt="" decoding="async" fetchpriority="low"></span>
+  </button>
+  <div id="readout" hidden aria-hidden="true">
+    <div class="train-box">
+      <span class="pulse-sign"><svg aria-hidden="true" viewBox="0 0 34 22" width="32" height="21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12h7L14 2l5 18 5-12 2 4h6"/></svg></span>
+      <div class="metric"><span>스쿼트 시연</span><strong><b id="count">10</b><em> / 12회</em></strong></div>
+      <div class="metric"><span>무릎 각도</span><strong id="angle">90°</strong></div>
+    </div>
+    <div class="report-box" hidden><span class="pulse-sign"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span><div class="metric"><span>스쿼트 시연</span><strong id="analysis">세트 리포트</strong></div></div>
+  </div>
+  <section id="start" class="stage training" aria-labelledby="heading0" data-name="AI 자세 코칭">
+   <div class="light" aria-hidden="true"></div>
+   <div class="world">
+    <div class="shade" aria-hidden="true"></div>
+    <div class="poster"><img class="cover" src="still.webp" alt="아침 숲속 오두막 앞에서 밥이가 응원하고 땀이가 달려 나와요." fetchpriority="high" width="1200" height="1200">     </div>
+    <div id="motes" aria-hidden="true"></div>
+    <div class="overlay"><button type="button" class="device demo-coach" data-show="pose,sets,rep,alignment,routine" aria-label="AI 자세 코칭 시연 확대"><img src="screens/pose.webp" alt="스쿼트 시연에서 관절 각도와 횟수를 알려주는 AI 자세 코칭"></button></div>
+   </div>
+   <div class="intro">
+
+    <button type="button" class="coach-link" data-show="pose,sets,rep,alignment,routine" aria-label="실시간 자세 코칭 시연 보기"><svg aria-hidden="true" viewBox="0 0 34 22" width="32" height="21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12h7L14 2l5 18 5-12 2 4h6"/></svg><span>실시간 자세 코칭</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+    <h1 id="heading0">내 손안의<br><span>AI 운동 코치<i class="rays" aria-hidden="true"></i></span></h1>
+    <p>AI가 운동 횟수를 세고 자세를 짚어줘요.<br>세트가 끝나면 동작을 하나씩 다시 봐요.</p>
+       <div class="stores">
+    <a class="store google" data-download href="https://play.google.com/store/apps/details?id=kr.aquamori.gachihankki"><svg aria-hidden="true"><use href="#playstore"/></svg>Google Play</a>
+    <span class="store apple"><svg aria-hidden="true"><use href="#ios"/></svg>App Store <small>준비 중</small></span>
+   </div>
+   </div>
+</section>
+<section id="photo" class="stage warm reverse" aria-labelledby="heading1" data-name="찰칵, 식단">
+   <div class="light" aria-hidden="true"></div>
+   <div class="world">
+    <div class="shade" aria-hidden="true"></div>
+    <div class="poster"><img class="cover" src="s1.webp" alt="비빔밥이 놓인 피크닉 테이블 앞에서 도시락을 든 밥이가 웃어요." loading="lazy" width="1240" height="1240"></div>
+
+    <div class="overlay"><div class="meal-pair"><button type="button" class="device meal-cam" data-show="meal,bibimbap-review,today" aria-label="식단 사진 선택 확대"><img width="341" height="713" loading="lazy" src="screens/meal.webp" alt="식단 사진 선택"></button><button type="button" class="device meal-review" tabindex="-1" data-show="bibimbap-review,meal" aria-label="비빔밥 분석 결과 확대"><img width="760" height="1470" loading="lazy" src="screens/bibimbap-review.webp" alt="비빔밥 분석 결과"></button></div></div>
+   </div>
+   <div class="intro">
+    <span class="eyebrow">찰칵, 식단</span>
+    <h2 id="heading1">사진 한 장으로<br><span>식단 기록</span></h2>
+    <p>음식을 찍으면 AI가<br>식단 기록을 도와줘요.</p>
+    <button type="button" data-show="meal,bibimbap-review,today" class="more"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.8h2"/></svg>식단 화면 보기</button>
+   </div>
+</section>
+<section id="move" class="stage field " aria-labelledby="heading2" data-name="운동 50종">
+   <div class="light" aria-hidden="true"></div>
+   <div class="world">
+    <div class="shade" aria-hidden="true"></div>
+    <div class="poster"><img class="cover" src="s2.webp" alt="숲길을 달리는 땀이와 AI 코치 운동 선택 화면" loading="lazy" width="1240" height="1240"></div>
+
+    <div class="overlay"><button type="button" class="device run-cam" data-catalog aria-haspopup="dialog" aria-label="AI 코치 운동 50종 목록 열기"><img width="478" height="1034" loading="lazy" src="screens/catalog.webp" alt="AI 코치 운동 50종"></button><div class="stat pace"><span>9개 분류</span><i></i><b>운동 50종</b></div></div>
+   </div>
+   <div class="intro">
+    <span class="eyebrow">AI 코치 · 운동 선택</span>
+    <h2 id="heading2">스쿼트부터<br><span>필라테스까지</span></h2>
+    <p>AI 코치에서 50가지 운동 중<br>오늘 할 운동을 직접 골라요.</p>
+    <button type="button" data-catalog aria-haspopup="dialog" class="more"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.8h2"/></svg>운동 50종 보기</button>
+   </div>
+</section>
+<section id="town" class="stage village reverse" aria-labelledby="heading3" data-name="땀방울숲 마을">
+   <div class="light" aria-hidden="true"></div>
+   <div class="world">
+    <div class="shade" aria-hidden="true"></div>
+    <div class="poster"><img class="cover" src="s3.webp" alt="피트니스센터와 수영장, 라켓 코트, 스튜디오로 둘러싸인 광장에 친구들이 모여요." loading="lazy" width="1240" height="1240"></div>
+
+    <div class="overlay"><div class="tags" role="group" aria-label="이름표로 운동 확인하기"><b style="--x:41.3%;--y:45.8%"><button type="button" aria-pressed="false">지우</button></b><b style="--x:59.4%;--y:39.8%"><button type="button" aria-pressed="false">유진</button></b><b style="--x:50%;--y:52%"><button type="button" aria-pressed="false">나</button></b></div><div class="stat presence" aria-live="polite"><span>운동 예시</span><i></i><strong>지우 · 걷기</strong></div></div>
+   </div>
+   <div class="intro">
+    <span class="eyebrow">땀방울숲 마을</span>
+    <h2 id="heading3">내 아바타도<br><span>같이 운동해요</span></h2>
+    <p>숲에서 운동을 시작하면 아바타도 움직여요.<br>같은 그룹 친구의 운동도 볼 수 있어요.</p>
+    <button type="button" class="more" id="swapFriend"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg>친구 운동 보기</button>
+   </div>
+</section>
+<section id="garden" class="stage honey " aria-labelledby="heading4" data-name="나만의 숲">
+   <div class="light" aria-hidden="true"></div>
+   <div class="world">
+    <div class="shade" aria-hidden="true"></div>
+    <div class="overlay">
+      <a class="track-art" href="./#garden" aria-label="나만의 숲 꾸미기 체험 열기">
+        <img src="glade/sample.svg" width="360" height="540" alt="달리기 트랙에 토끼와 다람쥐, 땀이가 함께 있는 새싹 운동마을">
+      </a><div class="stat points"><img src="screens/bead.svg" width="17" height="22" alt="" loading="lazy"><span>운동 기록 예시</span><b id="coins">+10</b> 방울</div></div>
+   </div>
+   <div class="intro">
+    <span class="eyebrow">나만의 숲 · 새 버전 미리보기</span>
+    <h2 id="heading4">방울로 꾸미는<br><span>나만의 숲</span></h2>
+    <p>운동을 기록하면 방울이 모여요.<br>그림을 눌러 직접 꾸며 보세요.</p>
+    <button type="button" data-show="sprtrack,sprcamp,atlas" class="more"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.8h2"/></svg>나만의 숲과 탐험도감 보기</button>
+   </div>
+</section>
+<section id="friends" class="stage apricot reverse" aria-labelledby="heading5" data-name="우리끼리">
+   <div class="light" aria-hidden="true"></div>
+   <div class="world">
+    <div class="shade" aria-hidden="true"></div>
+    <div class="poster"><img class="cover" src="s5.webp" alt="친구 아바타 세 명과 가족 그룹에 올라온 식단 기록이에요." loading="lazy" width="1240" height="1240"></div>
+
+    <div class="overlay"><button type="button" class="device group-card" data-show="group,feed" aria-label="우리 그룹 숲 확대"><img width="540" height="1170" loading="lazy" src="screens/group.webp" alt="우리 그룹 숲"></button><button type="button" class="device feed-card" data-show="feed,group" aria-label="가족 그룹 식단 피드 확대"><img width="340" height="700" loading="lazy" src="screens/feed.webp" alt="가족 그룹 식단 피드"></button></div>
+   </div>
+   <div class="intro">
+    <span class="eyebrow">우리끼리</span>
+    <h2 id="heading5">오늘도<br><span>함께했어요</span></h2>
+    <p>가족, 친구와 그룹 피드에서<br>운동과 식단 기록을 나눠요.</p>
+    <button type="button" data-show="feed,group" class="more"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.8h2"/></svg>우리끼리 피드 보기</button>
+   </div>
+</section>
+<section id="begin" class="stage dusk " aria-labelledby="heading6" data-name="시작하기">
+   <div class="light" aria-hidden="true"></div>
+   <div class="world">
+    <div class="shade" aria-hidden="true"></div>
+    <div class="poster"><img class="cover" src="s6.webp" alt="저녁 숲에서 모자를 쓴 숲지기가 밥이, 땀이와 함께 인사해요." loading="lazy" width="1240" height="1240"></div>
+
+    <div class="overlay"></div>
+   </div>
+   <div class="intro">
+
+    <h2 id="heading6">지금 바로<br><span>함께 시작해요<i class="rays" aria-hidden="true"></i></span></h2>
+    <p>AI 코치와 함께 오늘의 운동을 남겨요.<br>새 버전 미리보기는 스토어와 다를 수 있어요.</p>
+       <div class="stores">
+    <a class="store google" data-download href="https://play.google.com/store/apps/details?id=kr.aquamori.gachihankki"><svg aria-hidden="true"><use href="#playstore"/></svg>Google Play</a>
+    <span class="store apple"><svg aria-hidden="true"><use href="#ios"/></svg>App Store <small>준비 중</small></span>
+   </div>
+   </div>
+</section>
+ </div>
+</main>
+<div class="foot"><div class="line" aria-hidden="true"></div>
+ <nav aria-label="장면 바로 가기"><a aria-label="AI 자세 코칭" title="AI 자세 코칭" aria-current="step" href="#start"></a><a aria-label="찰칵, 식단" title="찰칵, 식단"  href="#photo"></a><a aria-label="운동 50종" title="운동 50종"  href="#move"></a><a aria-label="땀방울숲 마을" title="땀방울숲 마을"  href="#town"></a><a aria-label="나만의 숲" title="나만의 숲"  href="#garden"></a><a aria-label="우리끼리" title="우리끼리"  href="#friends"></a><a aria-label="시작하기" title="시작하기"  href="#begin"></a></nav>
+ <button class="scroll" type="button" data-jump="1"><span class="mouse" aria-hidden="true"></span><span class="hint">스크롤해서 둘러보기</span></button>
+
+</div>
+<dialog id="install" aria-labelledby="install-title">
+ <form method="dialog"><button class="close circle" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
+ <img class="icon" src="app.webp" width="64" height="64" alt="">
+ <h2 id="install-title">땀방울숲 내려받기</h2>
+ <p>휴대폰 카메라로 QR 코드를 비추면<br>Google Play에서 무료로 받을 수 있어요.</p>
+ <img width="190" height="190" class="qr" src="scan.svg" alt="땀방울숲 Google Play 다운로드 QR 코드">
+ <a href="https://play.google.com/store/apps/details?id=kr.aquamori.gachihankki" class="store google" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#playstore"/></svg>Google Play에서 열기</a>
+ <small>App Store는 준비 중이에요.</small>
+</dialog>
+<dialog id="gallery" aria-labelledby="label">
+  <form method="dialog"><button class="close circle" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
+ <div class="gallery-top"><h2 id="label">앱 화면</h2><p>테스트 계정으로 촬영한 앱 화면이에요.</p></div>
+ <div id="photoFrame"><img id="full" alt=""></div>
+ <div class="choices"></div>
+</dialog>
+<dialog id="exerciseList" aria-labelledby="listTitle">
+<form method="dialog"><button class="close circle" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
+<h2 id="listTitle">AI 코치 운동 50종</h2><p>관심 있는 부위나 운동을 선택해 보세요.</p>
+<div class="groups"><button type="button" aria-pressed="true" aria-controls="exercise0"><img loading="lazy" alt="" src="screens/muscle-chest.webp"><span>가슴</span><small>5종</small></button><button type="button" aria-pressed="false" aria-controls="exercise1"><img loading="lazy" alt="" src="screens/muscle-back.webp"><span>등</span><small>6종</small></button><button type="button" aria-pressed="false" aria-controls="exercise2"><img loading="lazy" alt="" src="screens/muscle-shoulder.webp"><span>어깨</span><small>4종</small></button><button type="button" aria-pressed="false" aria-controls="exercise3"><img loading="lazy" alt="" src="screens/muscle-arm.webp"><span>팔</span><small>5종</small></button><button type="button" aria-pressed="false" aria-controls="exercise4"><img loading="lazy" alt="" src="screens/muscle-leg.webp"><span>하체</span><small>10종</small></button><button type="button" aria-pressed="false" aria-controls="exercise5"><img loading="lazy" alt="" src="screens/muscle-core.webp"><span>코어</span><small>5종</small></button><button type="button" aria-pressed="false" aria-controls="exercise6"><svg viewBox="0 0 24 24" fill="none" stroke="#17634a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4.5a1.7 1.7 0 1 0 0-.01M9 21l2-5-3-3 1.5-5 4 1.5 2 3h3M6 12l2.500-4.500"/></svg><span>전신</span><small>2종</small></button><button type="button" aria-pressed="false" aria-controls="exercise7"><svg viewBox="0 0 24 24" fill="none" stroke="#17634a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.500a1.700 1.700 0 1 0 0-.010M4 18.500h16M7 18.500l5-5 5 5M12 13.500V8.500M6.500 11l5.500-2.500L17.500 11"/></svg><span>요가</span><small>7종</small></button><button type="button" aria-pressed="false" aria-controls="exercise8"><svg viewBox="0 0 24 24" fill="none" stroke="#17634a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.500a1.700 1.700 0 1 0 0-.010M3 19.500h18M5 10l4 5.500h5l5.500-7M9 15.500l-2 4"/></svg><span>필라테스</span><small>6종</small></button></div><div class="results" aria-live="polite" aria-atomic="true"><h3></h3><ul id="exercise0"><li>벤치프레스</li><li>인클라인 벤치프레스</li><li>체스트프레스</li><li>케이블 플라이</li><li>푸시업</li></ul><ul id="exercise1" hidden><li>랫풀다운</li><li>시티드로우</li><li>바벨로우</li><li>덤벨로우</li><li>턱걸이</li><li>데드리프트</li></ul><ul id="exercise2" hidden><li>숄더 프레스</li><li>사이드 레터럴 레이즈</li><li>프론트 레이즈</li><li>리버스 플라이</li></ul><ul id="exercise3" hidden><li>덤벨 컬</li><li>바벨 컬</li><li>해머 컬</li><li>케이블 푸시다운</li><li>트라이셉스 익스텐션</li></ul><ul id="exercise4" hidden><li>스쿼트</li><li>런지</li><li>레그프레스</li><li>레그 익스텐션</li><li>레그 컬</li><li>힙쓰러스트</li><li>카프 레이즈</li><li>힙 브릿지</li><li>사이드 런지</li><li>월 싯</li></ul><ul id="exercise5" hidden><li>플랭크</li><li>크런치</li><li>레그 레이즈</li><li>윗몸일으키기</li><li>사이드 플랭크</li></ul><ul id="exercise6" hidden><li>마운틴 클라이머</li><li>하이니</li></ul><ul id="exercise7" hidden><li>의자 자세</li><li>전사 자세 2</li><li>나무 자세</li><li>다운독</li><li>코브라 자세</li><li>보트 자세</li><li>브릿지 자세</li></ul><ul id="exercise8" hidden><li>헌드레드</li><li>롤업</li><li>싱글 레그 스트레치</li><li>숄더 브릿지</li><li>스완</li><li>사이드 레그 리프트</li></ul></div>
+</dialog>
+</body></html>

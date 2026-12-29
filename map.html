@@ -2,7 +2,7 @@
 <style>html,body,#m{margin:0;height:100%;background:#dff0dc}</style><div id="m"></div>
 <script>
 // 땀방울숲 앱 안에서만 쓰는 네이버 지도 틀. 앱이 보낸 길(좌표)을 이 화면에서만 그리고, 어디에도 저장하거나 보내지 않아요.
-(function(){const KEY='__NAVER_MAP_CLIENT_ID__',say=(t,x)=>parent!==window&&parent.postMessage(Object.assign({src:'ddmap',t:t},x||{}),'*');
+(function(){const KEY='b02yxcfk8l',say=(t,x)=>parent!==window&&parent.postMessage(Object.assign({src:'ddmap',t:t},x||{}),'*');
  const ok=o=>['https://localhost','capacitor://localhost','https://gachihankki.com','https://www.gachihankki.com'].includes(o)||/^http:\/\/localhost(:\d+)?$/.test(o);
  const anc=location.ancestorOrigins;if(parent===window||(anc&&anc.length&&!ok(anc[0])))return;
  let map,L=[],pend=null;window.navermap_authFailure=()=>say('fail',{why:'auth'});
